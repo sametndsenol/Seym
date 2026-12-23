@@ -10,10 +10,13 @@
   assign primary = p.featured_media
   assign secondary = p.media[1]
   assign set_label = ''
+  assign set_price_label = ''
   if p.tags contains 'set-2'
     assign set_label = 'sections.seym.set_of_2' | t
+    assign set_price_label = 'sections.seym.set_price_2' | t
   elsif p.tags contains 'set-3'
     assign set_label = 'sections.seym.set_of_3' | t
+    assign set_price_label = 'sections.seym.set_price_3' | t
   endif
 -%}
 <article class="seymcard">
@@ -35,12 +38,12 @@
         <span class="seymcard__overlay-price">{% render 'seym-money', amount: p.price %}{% if set_label != blank %} · {{ set_label }}{% endif %}</span>
       </div>
     {%- endif -%}
+    {%- if set_label != blank -%}<span class="seymcard__setbadge">{{ set_label }}</span>{%- endif -%}
     {%- unless p.available -%}<span class="seymcard__sold">{{ 'sections.seym.sold' | t }}</span>{%- endunless -%}
   </a>
   <div class="seymcard__info">
     {%- if p.vendor != blank and p.vendor != shop.name -%}<span class="seymcard__vendor">{{ p.vendor }}</span>{%- endif -%}
     <a class="seymcard__name" href="{{ p.url }}">{{ p.title }}</a>
-    {%- if set_label != blank -%}<span class="seymcard__set">{{ set_label }}</span>{%- endif -%}
     <div class="seymcard__price">
       {%- if p.compare_at_price > p.price -%}
         {% render 'seym-money', amount: p.compare_at_price, class: 'seymcard__price-compare' %}{% render 'seym-money', amount: p.price, class: 'seymcard__price-sale' %}
@@ -48,5 +51,6 @@
         {% render 'seym-money', amount: p.price %}
       {%- endif -%}
     </div>
+    {%- if set_price_label != blank -%}<span class="seymcard__set">{{ set_price_label }}</span>{%- endif -%}
   </div>
 </article>

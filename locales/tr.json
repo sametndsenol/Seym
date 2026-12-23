@@ -279,6 +279,8 @@
       "explore": "Keşfet",
       "set_of_2": "2'li Set",
       "set_of_3": "3'lü Set",
+      "set_price_2": "2 parça fiyatı",
+      "set_price_3": "3 parça fiyatı",
       "set_note_2": "2'li set olarak satılır — fiyat 2 parçayı kapsar.",
       "set_note_3": "3'lü set olarak satılır — fiyat 3 parçayı kapsar."
     },

@@ -275,7 +275,7 @@
     display: block;
     margin-top: 0.6rem;
     font-family: 'Inter', sans-serif;
-    font-size: 0.86rem;
+    font-size: 1.2rem;
     letter-spacing: 0.04em;
     color: rgba(245,241,234,0.92);
   }
@@ -324,10 +324,23 @@
   .seym-coll__set {
     font-family: 'Inter', sans-serif;
     font-weight: 400;
-    font-size: 0.68rem;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: rgba(26,26,26,0.55);
+    font-size: 1.2rem;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    color: rgba(26,26,26,0.72);
+  }
+  /* Always visible (also above the hover veil) so sets are never mistaken for single pieces. */
+  .seym-coll__setbadge {
+    position: absolute;
+    top: 1.4rem;
+    right: 1.4rem;
+    z-index: 3;
+    font: 500 1.1rem/1 'Inter', sans-serif;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background: #8E2244;
+    padding: 0.75rem 1.1rem;
+    pointer-events: none;
   }
   .seym-coll__price {
     font-family: 'Inter', sans-serif;
@@ -557,10 +570,13 @@
               {%- assign primary = product.featured_media -%}
               {%- assign secondary = product.media[1] -%}
               {%- assign set_label = '' -%}
+              {%- assign set_price_label = '' -%}
               {%- if product.tags contains 'set-2' -%}
                 {%- assign set_label = 'sections.seym.set_of_2' | t -%}
+                {%- assign set_price_label = 'sections.seym.set_price_2' | t -%}
               {%- elsif product.tags contains 'set-3' -%}
                 {%- assign set_label = 'sections.seym.set_of_3' | t -%}
+                {%- assign set_price_label = 'sections.seym.set_price_3' | t -%}
               {%- endif -%}
               <a class="seym-coll__media{% if secondary != blank %} seym-coll__media--has-lifestyle{% endif %}"
                  href="{{ product.url }}" aria-label="{{ product.title | escape }}">
@@ -591,6 +607,9 @@
                     </span>
                   </div>
                 {%- endif -%}
+                {%- if set_label != blank -%}
+                  <span class="seym-coll__setbadge">{{ set_label }}</span>
+                {%- endif -%}
                 {%- unless product.available -%}
                   <span class="seym-coll__sold">{{ 'sections.seym.sold' | t }}</span>
                 {%- endunless -%}
@@ -602,9 +621,6 @@
                 <h3 style="margin:0">
                   <a class="seym-coll__name" href="{{ product.url }}">{{ product.title }}</a>
                 </h3>
-                {%- if set_label != blank -%}
-                  <span class="seym-coll__set">{{ set_label }}</span>
-                {%- endif -%}
                 <div class="seym-coll__price">
                   {%- if product.compare_at_price > product.price -%}
                     {% render 'seym-money', amount: product.compare_at_price, class: 'seym-coll__price-compare' %}
@@ -613,6 +629,9 @@
                     {% render 'seym-money', amount: product.price %}
                   {%- endif -%}
                 </div>
+                {%- if set_price_label != blank -%}
+                  <span class="seym-coll__set">{{ set_price_label }}</span>
+                {%- endif -%}
               </div>
             </article>
 
