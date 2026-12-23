@@ -1,0 +1,22 @@
+{%- comment -%}
+  Set label for products tagged set-2 / set-3; renders nothing for single pieces.
+  Params:
+    set_product: {Product} required
+    format: 'line' (default, "Set of 2 · Price for 2 pieces") or 'suffix' (" · Set of 2", plain text)
+{%- endcomment -%}
+{%- liquid
+  assign label = ''
+  if set_product.tags contains 'set-2'
+    assign label = 'sections.seym.set_of_2' | t
+    assign price_label = 'sections.seym.set_price_2' | t
+  elsif set_product.tags contains 'set-3'
+    assign label = 'sections.seym.set_of_3' | t
+    assign price_label = 'sections.seym.set_price_3' | t
+  endif
+-%}
+{%- if label != blank -%}
+  {%- if format == 'suffix' %} · {{ label }}
+  {%- else -%}
+    <p class="seym-set-line"><strong>{{ label }}</strong> · {{ price_label }}</p>
+  {%- endif -%}
+{%- endif -%}

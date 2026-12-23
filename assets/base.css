@@ -3517,3 +3517,7 @@ details-disclosure > details {
     --border-offset: 0px; /* Prevent the border from growing on buttons when this effect is on. */
   }
 }
+
+/* Seym: set info in cart, cart notification and search results */
+.seym-set-line { margin: .5rem 0 0; font: 400 1.3rem/1.4 'Inter', sans-serif; letter-spacing: .01em; color: rgba(26,26,26,.75); }
+.seym-set-line strong { font-weight: 500; color: #8E2244; }
